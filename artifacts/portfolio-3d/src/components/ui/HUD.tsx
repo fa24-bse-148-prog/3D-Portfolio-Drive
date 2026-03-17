@@ -1,4 +1,6 @@
+import { useEffect, useState } from "react";
 import { Zone } from "../GameScene";
+import { mobileKeys } from "../../hooks/mobileInput";
 
 const ZONE_NAMES: Record<Zone, string> = {
   none: "",
@@ -21,64 +23,78 @@ interface HUDProps {
   speed: number;
 }
 
+function useIsMobile() {
+  const [mobile, setMobile] = useState(() => window.innerWidth < 700);
+  useEffect(() => {
+    const handler = () => setMobile(window.innerWidth < 700);
+    window.addEventListener("resize", handler);
+    return () => window.removeEventListener("resize", handler);
+  }, []);
+  return mobile;
+}
+
 export function HUD({ zone, speed }: HUDProps) {
   const color = ZONE_COLORS[zone];
+  const isMobile = useIsMobile();
 
   return (
     <>
       {/* Top title bar */}
       <div style={{
         position: "absolute",
-        top: "1.5rem",
+        top: isMobile ? "0.75rem" : "1.5rem",
         left: "50%",
         transform: "translateX(-50%)",
         textAlign: "center",
         pointerEvents: "none",
         zIndex: 50,
+        whiteSpace: "nowrap",
       }}>
         <h1 style={{
           margin: 0,
-          fontSize: "1.5rem",
+          fontSize: isMobile ? "1rem" : "1.5rem",
           fontWeight: 900,
-          letterSpacing: "0.15em",
+          letterSpacing: "0.12em",
           color: "#f0f9ff",
-          textShadow: "0 0 20px rgba(99,179,237,0.6), 0 0 40px rgba(99,179,237,0.3)",
+          textShadow: "0 0 20px rgba(99,179,237,0.6)",
           textTransform: "uppercase",
         }}>
           Naji Ullah
         </h1>
-        <p style={{
-          margin: "2px 0 0",
-          fontSize: "0.7rem",
-          letterSpacing: "0.25em",
-          color: "#60a5fa",
-          textTransform: "uppercase",
-        }}>
-          Full Stack Engineer &mdash; Drive to Explore
-        </p>
+        {!isMobile && (
+          <p style={{
+            margin: "2px 0 0",
+            fontSize: "0.7rem",
+            letterSpacing: "0.25em",
+            color: "#60a5fa",
+            textTransform: "uppercase",
+          }}>
+            Full Stack Engineer &mdash; Drive to Explore
+          </p>
+        )}
       </div>
 
       {/* Zone indicator */}
       {zone !== "none" && (
         <div style={{
           position: "absolute",
-          top: "1.5rem",
-          left: "1.5rem",
+          top: isMobile ? "0.75rem" : "1.5rem",
+          left: isMobile ? "0.6rem" : "1.5rem",
           zIndex: 50,
           pointerEvents: "none",
         }}>
-          <div className="hud-panel" style={{ padding: "10px 16px" }}>
+          <div className="hud-panel" style={{ padding: isMobile ? "6px 10px" : "10px 16px" }}>
             <div style={{
-              fontSize: "0.6rem",
-              letterSpacing: "0.2em",
+              fontSize: "0.55rem",
+              letterSpacing: "0.15em",
               color: "#64748b",
-              marginBottom: "2px",
-            }}>ENTERING ZONE</div>
+              marginBottom: "1px",
+            }}>ZONE</div>
             <div style={{
-              fontSize: "1rem",
+              fontSize: isMobile ? "0.75rem" : "1rem",
               fontWeight: 800,
               color,
-              letterSpacing: "0.1em",
+              letterSpacing: "0.08em",
               textShadow: `0 0 10px ${color}88`,
             }}>
               {ZONE_NAMES[zone]}
@@ -90,14 +106,20 @@ export function HUD({ zone, speed }: HUDProps) {
       {/* Speedometer */}
       <div style={{
         position: "absolute",
-        bottom: "1.5rem",
-        left: "1.5rem",
+        bottom: isMobile ? "auto" : "1.5rem",
+        top: isMobile ? "0.75rem" : "auto",
+        right: isMobile ? "0.6rem" : "auto",
+        left: isMobile ? "auto" : "1.5rem",
         zIndex: 50,
         pointerEvents: "none",
       }}>
-        <div className="hud-panel" style={{ padding: "10px 16px", minWidth: "90px", textAlign: "center" }}>
+        <div className="hud-panel" style={{
+          padding: isMobile ? "4px 8px" : "10px 16px",
+          minWidth: isMobile ? "54px" : "90px",
+          textAlign: "center",
+        }}>
           <div style={{
-            fontSize: "1.6rem",
+            fontSize: isMobile ? "1rem" : "1.6rem",
             fontWeight: 900,
             color: "#60a5fa",
             lineHeight: 1,
@@ -105,21 +127,22 @@ export function HUD({ zone, speed }: HUDProps) {
           }}>
             {Math.abs(Math.round(speed * 3.6))}
           </div>
-          <div style={{ fontSize: "0.6rem", color: "#475569", letterSpacing: "0.1em", marginTop: "2px" }}>
+          <div style={{ fontSize: "0.5rem", color: "#475569", letterSpacing: "0.08em", marginTop: "1px" }}>
             KM/H
           </div>
         </div>
       </div>
 
-      {/* Minimap */}
-      <Minimap zone={zone} />
+      {/* Minimap — desktop only */}
+      {!isMobile && <Minimap zone={zone} />}
 
-      {/* Controls hint */}
-      <ControlsHint />
+      {/* Controls */}
+      {isMobile ? <MobileControls /> : <ControlsHint />}
     </>
   );
 }
 
+/* ── Minimap (desktop) ── */
 function Minimap({ zone }: { zone: Zone }) {
   const zones = [
     { id: "about", x: 25, y: 25, color: "#3b82f6", label: "A" },
@@ -127,62 +150,31 @@ function Minimap({ zone }: { zone: Zone }) {
     { id: "skills", x: 25, y: 75, color: "#06b6d4", label: "S" },
     { id: "contact", x: 75, y: 75, color: "#10b981", label: "C" },
   ];
-
   return (
-    <div style={{
-      position: "absolute",
-      bottom: "1.5rem",
-      right: "1.5rem",
-      zIndex: 50,
-      pointerEvents: "none",
-    }}>
+    <div style={{ position: "absolute", bottom: "1.5rem", right: "1.5rem", zIndex: 50, pointerEvents: "none" }}>
       <div className="hud-panel" style={{ padding: "10px", width: "120px" }}>
         <div style={{ fontSize: "0.55rem", letterSpacing: "0.15em", color: "#475569", marginBottom: "6px", textAlign: "center" }}>
           MINIMAP
         </div>
         <div style={{
-          position: "relative",
-          width: "100px",
-          height: "100px",
-          background: "rgba(0,0,0,0.4)",
-          border: "1px solid rgba(99,179,237,0.2)",
-          borderRadius: "4px",
+          position: "relative", width: "100px", height: "100px",
+          background: "rgba(0,0,0,0.4)", border: "1px solid rgba(99,179,237,0.2)", borderRadius: "4px",
         }}>
-          {/* Roads */}
-          <div style={{
-            position: "absolute",
-            top: "47%", left: "5%",
-            width: "90%", height: "6%",
-            background: "rgba(59,130,246,0.2)",
-          }} />
-          <div style={{
-            position: "absolute",
-            left: "47%", top: "5%",
-            width: "6%", height: "90%",
-            background: "rgba(59,130,246,0.2)",
-          }} />
-          {/* Zone dots */}
+          <div style={{ position: "absolute", top: "47%", left: "5%", width: "90%", height: "6%", background: "rgba(59,130,246,0.2)" }} />
+          <div style={{ position: "absolute", left: "47%", top: "5%", width: "6%", height: "90%", background: "rgba(59,130,246,0.2)" }} />
           {zones.map((z) => (
             <div key={z.id} style={{
               position: "absolute",
-              left: `${z.x - 8}%`,
-              top: `${z.y - 8}%`,
-              width: "16%",
-              height: "16%",
+              left: `${z.x - 8}%`, top: `${z.y - 8}%`,
+              width: "16%", height: "16%",
               background: z.id === zone ? z.color : `${z.color}55`,
               borderRadius: "50%",
               border: `1px solid ${z.color}`,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: "0.45rem",
-              fontWeight: 700,
-              color: "#fff",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: "0.45rem", fontWeight: 700, color: "#fff",
               transition: "background 0.3s",
               boxShadow: z.id === zone ? `0 0 8px ${z.color}` : "none",
-            }}>
-              {z.label}
-            </div>
+            }}>{z.label}</div>
           ))}
         </div>
       </div>
@@ -190,18 +182,13 @@ function Minimap({ zone }: { zone: Zone }) {
   );
 }
 
+/* ── Desktop keyboard hint ── */
 function ControlsHint() {
   return (
     <div style={{
-      position: "absolute",
-      bottom: "1.5rem",
-      left: "50%",
-      transform: "translateX(-50%)",
-      zIndex: 50,
-      pointerEvents: "none",
-      display: "flex",
-      gap: "12px",
-      alignItems: "center",
+      position: "absolute", bottom: "1.5rem", left: "50%",
+      transform: "translateX(-50%)", zIndex: 50, pointerEvents: "none",
+      display: "flex", gap: "12px", alignItems: "center",
     }}>
       <div className="hud-panel" style={{ padding: "6px 12px", display: "flex", gap: "8px", alignItems: "center" }}>
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "2px" }}>
@@ -222,6 +209,74 @@ function ControlsHint() {
           </div>
         </div>
         <span style={{ fontSize: "0.65rem", color: "#475569" }}>Drive to explore</span>
+      </div>
+    </div>
+  );
+}
+
+/* ── Mobile D-pad controls ── */
+type DKey = "w" | "a" | "s" | "d";
+
+function press(key: DKey) {
+  mobileKeys[key] = true;
+}
+function release(key: DKey) {
+  mobileKeys[key] = false;
+}
+
+function DBtn({
+  label, k, style,
+}: {
+  label: string; k: DKey; style?: React.CSSProperties;
+}) {
+  return (
+    <button
+      style={{
+        width: 56, height: 56,
+        background: "rgba(15,23,42,0.85)",
+        border: "1px solid rgba(96,165,250,0.35)",
+        borderRadius: "10px",
+        color: "#93c5fd",
+        fontSize: "1.3rem",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        cursor: "pointer",
+        userSelect: "none",
+        WebkitUserSelect: "none",
+        touchAction: "none",
+        flexShrink: 0,
+        ...style,
+      }}
+      onPointerDown={(e) => { e.preventDefault(); press(k); }}
+      onPointerUp={() => release(k)}
+      onPointerLeave={() => release(k)}
+      onPointerCancel={() => release(k)}
+    >
+      {label}
+    </button>
+  );
+}
+
+function MobileControls() {
+  return (
+    <div style={{
+      position: "absolute",
+      bottom: "1.2rem",
+      left: "50%",
+      transform: "translateX(-50%)",
+      zIndex: 100,
+      display: "flex",
+      flexDirection: "column",
+      alignItems: "center",
+      gap: 4,
+      pointerEvents: "auto",
+    }}>
+      {/* Up */}
+      <DBtn label="▲" k="w" />
+      {/* Left / Down / Right row */}
+      <div style={{ display: "flex", gap: 4 }}>
+        <DBtn label="◀" k="a" />
+        <DBtn label="▼" k="s" />
+        <DBtn label="▶" k="d" />
       </div>
     </div>
   );

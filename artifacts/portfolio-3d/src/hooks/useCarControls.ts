@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import * as THREE from "three";
+import { mobileKeys } from "./mobileInput";
 
 const ACCEL = 32;
 const TURN_SPEED = 2.0;
@@ -27,8 +28,8 @@ export function useCarControls() {
 
   const update = (delta: number) => {
     const k = keys.current;
-    const forward = k["arrowup"] || k["w"] ? 1 : k["arrowdown"] || k["s"] ? -1 : 0;
-    const turn = k["arrowleft"] || k["a"] ? 1 : k["arrowright"] || k["d"] ? -1 : 0;
+    const forward = k["arrowup"] || k["w"] || mobileKeys.w ? 1 : k["arrowdown"] || k["s"] || mobileKeys.s ? -1 : 0;
+    const turn = k["arrowleft"] || k["a"] || mobileKeys.a ? 1 : k["arrowright"] || k["d"] || mobileKeys.d ? -1 : 0;
 
     if (forward !== 0) {
       velocity.current += forward * ACCEL * delta;
