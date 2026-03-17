@@ -1,104 +1,102 @@
-import { useRef } from "react";
+import { useMemo } from "react";
 import * as THREE from "three";
 
+// Shared materials
+const groundMat = new THREE.MeshLambertMaterial({ color: "#0a1628" });
+const roadMat = new THREE.MeshLambertMaterial({ color: "#111827" });
+const dashMat = new THREE.MeshBasicMaterial({ color: "#f59e0b" });
+const edgeMat = new THREE.MeshBasicMaterial({ color: "#1e40af" });
+
 export function Ground() {
-  const groundRef = useRef<THREE.Mesh>(null);
-
   return (
     <group>
-      {/* Main ground plane */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow position={[0, 0, 0]}>
+      {/* Ground plane */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} material={groundMat}>
         <planeGeometry args={[200, 200]} />
-        <meshStandardMaterial
-          color="#0a1628"
-          roughness={0.8}
-          metalness={0.1}
-        />
       </mesh>
 
-      {/* Grid lines */}
-      <gridHelper args={[200, 40, "#1e3a5f", "#0d2137"]} position={[0, 0.01, 0]} />
+      {/* Grid helper (single draw call) */}
+      <gridHelper args={[180, 30, "#0d2137", "#0d2137"]} position={[0, 0.01, 0]} />
 
-      {/* Road network */}
-      <Roads />
+      {/* Horizontal road */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} material={roadMat}>
+        <planeGeometry args={[180, 11]} />
+      </mesh>
 
-      {/* Zone markers */}
-      <ZoneMarkers />
+      {/* Vertical road */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} material={roadMat}>
+        <planeGeometry args={[11, 180]} />
+      </mesh>
+
+      {/* Road edge glow (just 2 meshes) */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, 5.8]} material={edgeMat}>
+        <planeGeometry args={[180, 0.25]} />
+      </mesh>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, -5.8]} material={edgeMat}>
+        <planeGeometry args={[180, 0.25]} />
+      </mesh>
+
+      {/* Dashes - instanced */}
+      <DashLines />
+
+      {/* Zone circles */}
+      <ZoneCircles />
     </group>
   );
 }
 
-function Roads() {
-  return (
-    <group>
-      {/* Main road - horizontal */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow>
-        <planeGeometry args={[180, 12]} />
-        <meshStandardMaterial color="#111827" roughness={0.9} />
-      </mesh>
-      {/* Road markings */}
-      {Array.from({ length: 18 }, (_, i) => (
-        <mesh key={i} rotation={[-Math.PI / 2, 0, 0]} position={[-85 + i * 10 + 5, 0.03, 0]}>
-          <planeGeometry args={[5, 0.5]} />
-          <meshStandardMaterial color="#f59e0b" emissive="#f59e0b" emissiveIntensity={0.3} />
-        </mesh>
-      ))}
+function DashLines() {
+  const count = 16;
+  const dummy = useMemo(() => new THREE.Object3D(), []);
+  const ref = useMemo(() => {
+    const mesh = new THREE.InstancedMesh(
+      new THREE.PlaneGeometry(5, 0.4),
+      dashMat,
+      count
+    );
+    const d = new THREE.Object3D();
+    for (let i = 0; i < count; i++) {
+      d.position.set(-78 + i * 10.4, 0.03, 0);
+      d.rotation.x = -Math.PI / 2;
+      d.updateMatrix();
+      mesh.setMatrixAt(i, d.matrix);
+    }
+    mesh.instanceMatrix.needsUpdate = true;
+    return mesh;
+  }, []);
 
-      {/* Cross road - vertical */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.02, 0]} receiveShadow>
-        <planeGeometry args={[12, 180]} />
-        <meshStandardMaterial color="#111827" roughness={0.9} />
-      </mesh>
-
-      {/* Glowing road edges */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, 6.5]}>
-        <planeGeometry args={[180, 0.3]} />
-        <meshStandardMaterial color="#3b82f6" emissive="#3b82f6" emissiveIntensity={1} />
-      </mesh>
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.025, -6.5]}>
-        <planeGeometry args={[180, 0.3]} />
-        <meshStandardMaterial color="#3b82f6" emissive="#3b82f6" emissiveIntensity={1} />
-      </mesh>
-    </group>
-  );
+  return <primitive object={ref} />;
 }
 
-function ZoneMarkers() {
-  const zones = [
-    { position: [-50, 0, -40] as [number, number, number], color: "#3b82f6", label: "ABOUT" },
-    { position: [50, 0, -40] as [number, number, number], color: "#8b5cf6", label: "PROJECTS" },
-    { position: [-50, 0, 40] as [number, number, number], color: "#06b6d4", label: "SKILLS" },
-    { position: [50, 0, 40] as [number, number, number], color: "#10b981", label: "CONTACT" },
-  ];
+const zoneCircleData = [
+  { pos: [-50, 0, -40] as [number, number, number], color: "#1d4ed8" },
+  { pos: [50, 0, -40] as [number, number, number], color: "#7c3aed" },
+  { pos: [-50, 0, 40] as [number, number, number], color: "#0891b2" },
+  { pos: [50, 0, 40] as [number, number, number], color: "#059669" },
+];
 
+function ZoneCircles() {
   return (
-    <group>
-      {zones.map((zone, i) => (
-        <group key={i} position={zone.position}>
-          {/* Zone platform */}
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]}>
-            <circleGeometry args={[15, 32]} />
-            <meshStandardMaterial
-              color={zone.color}
-              emissive={zone.color}
-              emissiveIntensity={0.15}
-              transparent
-              opacity={0.4}
-            />
-          </mesh>
-          {/* Glowing ring */}
-          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]}>
-            <ringGeometry args={[14.5, 15.5, 64]} />
-            <meshStandardMaterial
-              color={zone.color}
-              emissive={zone.color}
-              emissiveIntensity={2}
-              transparent
-              opacity={0.8}
-            />
-          </mesh>
-        </group>
-      ))}
-    </group>
+    <>
+      {zoneCircleData.map((z, i) => {
+        const mat = new THREE.MeshBasicMaterial({
+          color: z.color,
+          transparent: true,
+          opacity: 0.25,
+          side: THREE.DoubleSide,
+        });
+        const ringMat = new THREE.MeshBasicMaterial({ color: z.color });
+        return (
+          <group key={i} position={z.pos}>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.05, 0]} material={mat}>
+              <circleGeometry args={[15, 24]} />
+            </mesh>
+            <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.06, 0]} material={ringMat}>
+              <ringGeometry args={[14.6, 15.4, 40]} />
+            </mesh>
+          </group>
+        );
+      })}
+    </>
   );
 }

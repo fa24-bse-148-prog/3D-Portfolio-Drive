@@ -44,19 +44,22 @@ function GameWrapper() {
   return (
     <div style={{ width: "100vw", height: "100vh", position: "relative" }}>
       <Canvas
-        shadows
         camera={{
           position: [0, 8, -16],
           fov: 65,
-          near: 0.1,
-          far: 300,
+          near: 0.5,
+          far: 150,
         }}
         style={{ background: "#020817" }}
         gl={{
-          antialias: true,
+          antialias: false,
           failIfMajorPerformanceCaveat: false,
           powerPreference: "high-performance",
+          stencil: false,
+          depth: true,
         }}
+        dpr={Math.min(window.devicePixelRatio, 1.5)}
+        performance={{ min: 0.5 }}
       >
         <color attach="background" args={["#020817"]} />
         <Suspense fallback={null}>

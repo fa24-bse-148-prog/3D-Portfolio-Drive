@@ -1,42 +1,43 @@
-import { useRef } from "react";
-import { useFrame } from "@react-three/fiber";
+import { useMemo } from "react";
 import * as THREE from "three";
 
+// Static stars — no animation, no useFrame, renders once
 export function Stars() {
-  const starsRef = useRef<THREE.Points>(null);
+  const [positions, colors] = useMemo(() => {
+    const count = 600;
+    const pos = new Float32Array(count * 3);
+    const col = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      const theta = Math.random() * Math.PI * 2;
+      const phi = Math.acos(2 * Math.random() - 1);
+      const r = 80 + Math.random() * 35;
+      pos[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+      pos[i * 3 + 1] = Math.abs(r * Math.sin(phi) * Math.sin(theta)); // above ground
+      pos[i * 3 + 2] = r * Math.cos(phi);
 
-  const starCount = 2000;
-  const positions = new Float32Array(starCount * 3);
-  for (let i = 0; i < starCount; i++) {
-    const theta = Math.random() * Math.PI * 2;
-    const phi = Math.acos(2 * Math.random() - 1);
-    const r = 80 + Math.random() * 40;
-    positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
-    positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
-    positions[i * 3 + 2] = r * Math.cos(phi);
-  }
-
-  useFrame((_, delta) => {
-    if (starsRef.current) {
-      starsRef.current.rotation.y += delta * 0.01;
+      // Slight color variation
+      const t = Math.random();
+      col[i * 3] = 0.6 + t * 0.4;
+      col[i * 3 + 1] = 0.6 + t * 0.2;
+      col[i * 3 + 2] = 0.8 + t * 0.2;
     }
-  });
+    return [pos, col];
+  }, []);
+
+  const mat = useMemo(() => new THREE.PointsMaterial({
+    size: 0.35,
+    sizeAttenuation: true,
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.85,
+  }), []);
 
   return (
-    <points ref={starsRef}>
+    <points material={mat}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[positions, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[positions, 3]} />
+        <bufferAttribute attach="attributes-color" args={[colors, 3]} />
       </bufferGeometry>
-      <pointsMaterial
-        size={0.3}
-        color="#a5b4fc"
-        sizeAttenuation
-        transparent
-        opacity={0.8}
-      />
     </points>
   );
 }
