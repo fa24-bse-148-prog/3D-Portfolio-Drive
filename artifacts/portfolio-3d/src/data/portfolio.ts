@@ -1,61 +1,87 @@
 export const portfolioData = {
-  name: "Alex Rivera",
-  title: "Creative Full-Stack Developer",
-  tagline: "Building the future, one pixel at a time",
-  about: `I'm a passionate developer who loves crafting immersive digital experiences. 
-With 5+ years of experience across web, mobile, and emerging technologies, 
-I bring ideas to life through clean code and stunning visuals.`,
-  
+  name: "Naji Ullah",
+  title: "Full Stack Software Engineer",
+  tagline: "1.5 years building SaaS, BaaS, CRM & AI-integrated products",
+  about: `Full Stack Software Engineer with 1.5 years of experience building production-ready applications 
+across SaaS, BaaS, CRM, and AI integrations. Core stack: Python (Django/FastAPI), Firebase, 
+and React (Next.js). Hands-on with AWS DevOps, Three.js 3D rendering, and serverless architecture. 
+Currently at Devflovv as Associate Software Engineer since Feb 2025.`,
+
   skills: [
-    { name: "React / Three.js", level: 92, color: "#3b82f6" },
-    { name: "TypeScript", level: 88, color: "#8b5cf6" },
-    { name: "Node.js / Express", level: 85, color: "#06b6d4" },
-    { name: "PostgreSQL", level: 80, color: "#10b981" },
-    { name: "Python / ML", level: 75, color: "#f59e0b" },
-    { name: "WebGL / GLSL", level: 70, color: "#ef4444" },
+    { name: "React.js / Next.js", level: 92, color: "#3b82f6" },
+    { name: "TypeScript / JavaScript", level: 88, color: "#8b5cf6" },
+    { name: "Django / DRF / FastAPI", level: 85, color: "#06b6d4" },
+    { name: "Firebase (Firestore, Auth, Functions)", level: 87, color: "#f59e0b" },
+    { name: "Redux Toolkit / Redux Saga", level: 82, color: "#a78bfa" },
+    { name: "PostgreSQL / Firestore", level: 80, color: "#10b981" },
+    { name: "Three.js / WebGL", level: 78, color: "#ef4444" },
+    { name: "AWS EC2 / DevOps", level: 72, color: "#fb923c" },
   ],
 
   projects: [
     {
       id: 1,
-      title: "NebulaOS",
-      description: "A next-gen browser-based operating system with AI-powered workspace management",
-      tech: ["React", "WebAssembly", "AI", "WebSockets"],
+      title: "Lamppost.io",
+      description: "SaaS platform with Redux Saga for async ops, school org charts, and scalable global API handling. Optimized Lighthouse scores and refactored to DRY pure components.",
+      tech: ["React", "Redux Saga", "REST APIs", "TypeScript"],
       color: "#3b82f6",
+      role: "Front-end Engineer",
     },
     {
       id: 2,
-      title: "DriveAI",
-      description: "Autonomous vehicle simulation platform used by 3 major automotive companies",
-      tech: ["Three.js", "TensorFlow", "WebGL", "Python"],
+      title: "BlendGenAI",
+      description: "AI-powered 3D model generation platform with Three.js viewer for real-time rendering, Meshy AI for model generation, and OpenAI for prompt refinement.",
+      tech: ["React", "Three.js", "Meshy AI", "OpenAI API"],
       color: "#8b5cf6",
+      role: "Full Stack Engineer",
     },
     {
       id: 3,
-      title: "SyncVerse",
-      description: "Real-time collaborative 3D metaverse workspace for remote teams",
-      tech: ["WebRTC", "Three.js", "Node.js", "Redis"],
+      title: "SciMedics",
+      description: "Medical SaaS platform built with Next.js and Django. Backend-focused: survey workflows, automated report generation via Puppeteer, DRF APIs.",
+      tech: ["Next.js", "Django", "DRF", "PostgreSQL"],
       color: "#06b6d4",
+      role: "Backend Engineer",
     },
     {
       id: 4,
-      title: "QuantumDB",
-      description: "Distributed database with quantum-inspired compression algorithms",
-      tech: ["Rust", "C++", "PostgreSQL", "WASM"],
+      title: "MarketSmart — Pursuit Data",
+      description: "Next.js + Firebase platform scraping business data from 5 sites. Integrated Stripe, Algolia search, SendGrid email, role-aware dashboards with Redux Toolkit.",
+      tech: ["Next.js", "Firebase", "Algolia", "Stripe"],
       color: "#10b981",
+      role: "Full Stack Engineer",
     },
   ],
 
   contact: {
-    email: "alex@example.com",
-    github: "github.com/alexrivera",
-    linkedin: "linkedin.com/in/alexrivera",
-    twitter: "@alexrivera_dev",
+    email: "najiu1836@gmail.com",
+    phone: "+92 342 497 6549",
+    linkedin: "linkedin.com/in/najiullah",
+    github: "github.com/najiullah",
   },
 
   experience: [
-    { company: "TechCorp Inc.", role: "Senior Frontend Engineer", years: "2022 - Present" },
-    { company: "StartupXYZ", role: "Full-Stack Developer", years: "2020 - 2022" },
-    { company: "Digital Agency", role: "Junior Developer", years: "2019 - 2020" },
+    {
+      company: "Devflovv",
+      role: "Associate Software Engineer",
+      years: "Feb 2025 – Present",
+    },
+    {
+      company: "BlendGenAI",
+      role: "Full Stack Engineer",
+      years: "2024 – 2025",
+    },
+    {
+      company: "SciMedics",
+      role: "Backend Engineer",
+      years: "2024",
+    },
+    {
+      company: "Fence & Deck / Ryan Homes",
+      role: "Full Stack Engineer",
+      years: "2024",
+    },
   ],
+
+  education: "Bachelors in Software Engineering – COMSATS University Lahore",
 };

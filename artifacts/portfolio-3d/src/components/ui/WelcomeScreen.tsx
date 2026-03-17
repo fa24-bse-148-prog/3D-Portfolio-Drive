@@ -71,7 +71,7 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
         textTransform: "uppercase",
         animation: "glow 3s ease-in-out infinite",
       }}>
-        Alex Rivera
+        Naji Ullah
       </h1>
 
       <p style={{
@@ -82,7 +82,7 @@ export function WelcomeScreen({ onStart }: WelcomeScreenProps) {
         textTransform: "uppercase",
         animation: "fadeInUp 0.8s ease 0.3s both",
       }}>
-        Creative Full-Stack Developer
+        Full Stack Software Engineer
       </p>
 
       {/* Description */}

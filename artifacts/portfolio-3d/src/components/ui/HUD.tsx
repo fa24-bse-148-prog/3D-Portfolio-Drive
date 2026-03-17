@@ -45,7 +45,7 @@ export function HUD({ zone, speed }: HUDProps) {
           textShadow: "0 0 20px rgba(99,179,237,0.6), 0 0 40px rgba(99,179,237,0.3)",
           textTransform: "uppercase",
         }}>
-          Alex Rivera
+          Naji Ullah
         </h1>
         <p style={{
           margin: "2px 0 0",
@@ -54,7 +54,7 @@ export function HUD({ zone, speed }: HUDProps) {
           color: "#60a5fa",
           textTransform: "uppercase",
         }}>
-          Portfolio &mdash; Drive to Explore
+          Full Stack Engineer &mdash; Drive to Explore
         </p>
       </div>
 

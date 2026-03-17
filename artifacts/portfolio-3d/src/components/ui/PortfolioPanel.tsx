@@ -100,6 +100,16 @@ function AboutPanel() {
           <div style={{ fontSize: "0.75rem", color: "#475569", alignSelf: "center" }}>{exp.years}</div>
         </div>
       ))}
+      <div style={{
+        marginTop: "0.75rem",
+        padding: "8px 10px",
+        background: "rgba(59,130,246,0.08)",
+        borderRadius: "6px",
+        fontSize: "0.75rem",
+        color: "#7dd3fc",
+      }}>
+        🎓 {portfolioData.education}
+      </div>
     </div>
   );
 }
@@ -125,10 +135,13 @@ function ProjectsPanel() {
           border: `1px solid ${project.color}44`,
           borderRadius: "8px",
         }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start" }}>
-            <h3 style={{ margin: "0 0 4px", fontSize: "0.9rem", fontWeight: 700, color: project.color }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "start", marginBottom: "2px" }}>
+            <h3 style={{ margin: 0, fontSize: "0.9rem", fontWeight: 700, color: project.color }}>
               {project.title}
             </h3>
+            <span style={{ fontSize: "0.62rem", color: project.color, opacity: 0.8, marginLeft: "6px", whiteSpace: "nowrap", fontWeight: 600 }}>
+              {project.role}
+            </span>
           </div>
           <p style={{ margin: "0 0 8px", fontSize: "0.78rem", color: "#94a3b8", lineHeight: 1.5 }}>
             {project.description}
@@ -191,9 +204,9 @@ function SkillsPanel() {
 function ContactPanel() {
   const items = [
     { icon: "✉️", label: "Email", value: portfolioData.contact.email, color: "#3b82f6" },
+    { icon: "📞", label: "Phone", value: portfolioData.contact.phone, color: "#10b981" },
     { icon: "🐙", label: "GitHub", value: portfolioData.contact.github, color: "#8b5cf6" },
     { icon: "💼", label: "LinkedIn", value: portfolioData.contact.linkedin, color: "#06b6d4" },
-    { icon: "🐦", label: "Twitter", value: portfolioData.contact.twitter, color: "#10b981" },
   ];
 
   return (

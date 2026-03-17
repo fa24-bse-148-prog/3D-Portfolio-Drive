@@ -1,0 +1,33 @@
+SUMMARY
+Feb 2025 - Current
+Associate Software Engineer - Devflovv
+Built responsive and modular frontends using React, implementing component driven architecture, role based routing, pure functions and predictable state management with Redux Toolkit.
+Gained strong backend experience with Django and Django REST Framework, designing RESTful APIs, authentication flows, and backend logic for data processing.
+Worked extensively with Firebase such as Firestore, Auth, Cloud Functions, App Hosting, deploying serverless features, integrating extensions, and managing real-time databases.
+Integrated third party APIs and tools including AI APIs, search services, payment systems, and email automation, improving feature automation and application capability.
+Implemented Three.js, Puppeteer, and other libraries to handle 3D rendering, automated report generation, and advanced UI/UX workflows.
+Improved system performance through optimized API structures, efficient state management using Redux Toolkit and Redux Saga, and thoughtful database design.
+Collaborated cross functionally with design, product, and backend teams, participating in requirement analysis, sprint planning, and code reviews.
+Strengthened understanding of core development principles such as debugging, clean code, Git workflows, ensuring consistent and maintainable delivery.
+I’m a Full Stack Software Engineer, having 1.5 years of experience in building applications (SaaS | BaaS | CRM | AI integrations) using my core stack Python (Django/FastAPI), Firebase, and React (Next.js) for the frontend. I also have hands-on experience in AWS DevOps best practices, deploying applications. My portfolio includes products like SciMedics, Lamppost.io, Pursuit data etc
+NAJI ULLAH
++923424976549 |
+Associate SOFTWARE engineer
+skills
+experience
+● Frontend - JavaScript, React.js, Next.js, TypeScript, Redux, HTML5, CSS3, Material UI,  Tailwind CSS, Pure components.
+● Backend - Django, Django REST Framework (DRF), Firebase (Firestore, Auth, Node Functions), RESTful APIs, PostgreSQL, Serverless Architecture.
+● DevOps - AWS EC2, Firebase App Hosting, Firebase Cloud Functions Deployment.
+● Tools  - Git, GitHub, Postman, Docker, AWS Console, Firebase CLI, n8n Automation, Salesforce, Zapier
+Linkedin
+najiu1836@gmail.com
+|
+Github
+|
+Projects
+Lamppost.io  - Front-end Engineer
+Worked with tools like Redux Saga to manage asynchronous operations and implement a scalable global API handling structure using generator functions and actions.
+Built and integrated complex user features such as a school organization chart, helping represent hierarchical structures common in SaaS applications.
+Collaborated closely with backend and product teams to streamline feature flow, improving data handling across the app.
+Optimised Various features in Frontend Reduced extra api calls, enhancing the flow, loading time and lighthouse scores.
+Refactored components to follow the DRY principle, creating pure components and separating business logic from UI for better maintainability and scalability.

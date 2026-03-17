@@ -19,13 +19,13 @@ export function WebGLFallback() {
           fontSize: "3rem",
           fontWeight: 900,
           margin: "0 0 0.5rem",
-          background: "linear-gradient(135deg, #60a5fa, #a78bfa)",
+          background: "linear-gradient(135deg, #ef4444, #f97316)",
           WebkitBackgroundClip: "text",
           WebkitTextFillColor: "transparent",
         }}>
           {portfolioData.name}
         </h1>
-        <p style={{ color: "#60a5fa", fontSize: "1.1rem", margin: "0 0 0.5rem" }}>
+        <p style={{ color: "#f87171", fontSize: "1.1rem", margin: "0 0 0.5rem" }}>
           {portfolioData.title}
         </p>
         <p style={{ color: "#64748b", fontSize: "0.85rem" }}>
@@ -129,9 +129,9 @@ export function WebGLFallback() {
           </h2>
           {[
             { icon: "✉️", label: "Email", value: portfolioData.contact.email },
+            { icon: "📞", label: "Phone", value: portfolioData.contact.phone },
             { icon: "🐙", label: "GitHub", value: portfolioData.contact.github },
             { icon: "💼", label: "LinkedIn", value: portfolioData.contact.linkedin },
-            { icon: "🐦", label: "Twitter", value: portfolioData.contact.twitter },
           ].map((c, i) => (
             <div key={i} style={{
               display: "flex", gap: "10px", alignItems: "center",
