@@ -16,6 +16,18 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 - **API codegen**: Orval (from OpenAPI spec)
 - **Build**: esbuild (CJS bundle)
 
+## Artifacts
+
+### `artifacts/portfolio-3d` — 3D Drive Portfolio
+Interactive 3D portfolio website built with React Three Fiber. Users drive a car through a cyberpunk city to explore portfolio sections. Features:
+- Full 3D world with buildings, roads, street lamps, star field, and floating objects
+- Driveable car with WASD/arrow keys, smooth camera follow, neon underglow
+- 4 interactive zones: About Me, Projects, Skills, Contact (slide-in panels when entered)
+- HUD with speedometer, minimap, zone indicator, controls hint
+- Welcome screen with animated rings
+- WebGL fallback for environments without GPU support
+- Stack: React + Three.js + @react-three/fiber + @react-three/drei
+
 ## Structure
 
 ```text
